@@ -366,6 +366,42 @@ button span {
     font-size: 12px;
 }
 
+.history {
+    margin-top: 24px;
+    padding: 24px 30px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: white;
+}
+
+.history-table {
+    overflow-x: auto;
+}
+
+.history table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.history th,
+.history td {
+    padding: 12px 8px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+}
+
+.history th {
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.history-empty {
+    margin: 14px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
 .login-card {
     max-width: 440px;
     margin: 56px auto;
@@ -394,7 +430,8 @@ button span {
     }
 
     .form-card,
-    .results {
+    .results,
+    .history {
         padding: 24px;
     }
 

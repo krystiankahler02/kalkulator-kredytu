@@ -31,6 +31,7 @@ class LoginCtrl {
             if (empty($messages)) {
                 if (($login === 'admin' && $pass === 'admin') || ($login === 'user' && $pass === 'user')) {
                     RoleUtils::addRole($login);
+                    $_SESSION['login'] = $login;
                     App::getRouter()->redirectTo('kredyt');
                 }
 

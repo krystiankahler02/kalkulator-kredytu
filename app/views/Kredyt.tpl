@@ -120,6 +120,40 @@
                     </div>
                 </div>
             </div>
+
+            <section class="history">
+                <h2>Ostatnie obliczenia</h2>
+                {if !empty($history)}
+                    <div class="history-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Data</th>
+                                    <th>Użytkownik</th>
+                                    <th>Kwota</th>
+                                    <th>Oprocentowanie</th>
+                                    <th>Okres</th>
+                                    <th>Rata</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {foreach $history as $item}
+                                    <tr>
+                                        <td>{$item.created_at|escape:'html'}</td>
+                                        <td>{$item.user_login|escape:'html'}</td>
+                                        <td>{$item.loan_amount|number_format:2:',':' '} zł</td>
+                                        <td>{$item.annual_interest_rate|number_format:2:',':' '}%</td>
+                                        <td>{$item.loan_years} lat</td>
+                                        <td>{$item.monthly_payment|number_format:2:',':' '} zł</td>
+                                    </tr>
+                                {/foreach}
+                            </tbody>
+                        </table>
+                    </div>
+                {else}
+                    <p class="history-empty">Brak zapisanych obliczeń.</p>
+                {/if}
+            </section>
         </main>
 
         <footer class="site-footer">

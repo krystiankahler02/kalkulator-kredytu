@@ -8,6 +8,14 @@ Kalkulator rat kredytu w PHP oparty na frameworku Amelia. Obsługuje raty równe
 2. Uruchom Apache w panelu XAMPP.
 3. Otwórz `http://localhost/kalkulator-kredytu/public/`.
 
+## Baza danych
+
+1. Uruchom MySQL w XAMPP.
+2. Zaimportuj plik `database.sql` w phpMyAdmin.
+3. Tabela `obliczenia` utworzy się automatycznie przy pierwszym wejściu do kalkulatora.
+
+W bazie zapisywana jest historia obliczeń zalogowanego użytkownika.
+
 ## Konta testowe
 
 - login `admin`, hasło `admin`

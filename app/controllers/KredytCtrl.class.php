@@ -16,6 +16,7 @@ class KredytCtrl {
         $totalInterest = 0;
         $totalRepayment = 0;
         $calculationCompleted = false;
+        $history = [];
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $loanAmount = str_replace(',', '.', trim($_POST['loanAmount'] ?? ''));
@@ -76,9 +77,27 @@ class KredytCtrl {
                     $totalInterest = round($totalInterest, 2);
                     $totalRepayment = round($totalRepayment, 2);
                     $calculationCompleted = true;
+
+                    $db = App::getDB();
+                    $db->insert('obliczenia', [
+                        'user_login' => $_SESSION['login'] ?? '',
+                        'loan_amount' => $loanAmount,
+                        'annual_interest_rate' => $annualInterestRate,
+                        'loan_years' => $loanYears,
+                        'payment_type' => $paymentType,
+                        'monthly_payment' => $monthlyPayment,
+                        'total_interest' => $totalInterest,
+                        'total_repayment' => $totalRepayment
+                    ]);
                 }
             }
         }
+
+        $history = App::getDB()->select('obliczenia', '*', [
+            'user_login' => $_SESSION['login'] ?? '',
+            'ORDER' => ['id' => 'DESC'],
+            'LIMIT' => 5
+        ]);
 
         App::getSmarty()->assign('loanAmount', $loanAmount);
         App::getSmarty()->assign('annualInterestRate', $annualInterestRate);
@@ -93,6 +112,7 @@ class KredytCtrl {
         App::getSmarty()->assign('loanAmountFormatted', number_format((float) $loanAmount, 2, ',', ' '));
         App::getSmarty()->assign('totalInterestFormatted', number_format($totalInterest, 2, ',', ' '));
         App::getSmarty()->assign('totalRepaymentFormatted', number_format($totalRepayment, 2, ',', ' '));
+        App::getSmarty()->assign('history', $history);
         App::getSmarty()->display('Kredyt.tpl');
     }
 }
