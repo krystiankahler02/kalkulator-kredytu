@@ -6,3 +6,5 @@
 .idea/
 .vscode/
 public/templates_c/
+templates_c/*
+!templates_c/.gitkeep

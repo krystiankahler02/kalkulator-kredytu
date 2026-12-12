@@ -10,10 +10,10 @@ $conf->app_root = '/kalkulator-kredytu/public';   # project subfolder in domain 
 # ---- Database config - values required by Medoo
 $conf->db_type = 'mysql';
 $conf->db_server = '127.0.0.1';
-$conf->db_name = 'kalkulator_kredytu';
+$conf->db_name = 'dziennik_ucznia';
 $conf->db_user = 'root';
 $conf->db_pass = '';
-$conf->db_charset = 'utf8';
+$conf->db_charset = 'utf8mb4';
 
 # ---- Database config - optional values
 $conf->db_port = '3306';
